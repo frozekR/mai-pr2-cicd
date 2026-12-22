@@ -4,3 +4,9 @@ exports.minutes = values => {
     throw new RangeError('Нужны целые неотрицательные минуты');
   return values.reduce((a, b) => a + b, 0);
 };
+
+// @api withBreaks(values, pause) — сумма занятий и перерывов между ними.
+exports.withBreaks = (values, pause) => {
+  exports.minutes([pause]);
+  return exports.minutes(values) + Math.max(0, values.length - 1) * pause;
+};
