@@ -4,3 +4,7 @@ const plan = require('./plan');
 test('empty', () => assert.equal(plan.minutes([]), 0));
 test('sum', () => assert.equal(plan.minutes([25, 30]), 55));
 test('negative', () => assert.throws(() => plan.minutes([-1]), RangeError));
+test('one break', () => assert.equal(plan.withBreaks([25, 30], 5), 60));
+test('no break at end', () => assert.equal(plan.withBreaks([20], 5), 20));
+test('no classes', () => assert.equal(plan.withBreaks([], 5), 0));
+test('bad interval', () => assert.throws(() => plan.withBreaks([10], -1), RangeError));
