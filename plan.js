@@ -8,5 +8,5 @@ exports.minutes = values => {
 // @api withBreaks(values, pause) — сумма занятий и перерывов между ними.
 exports.withBreaks = (values, pause) => {
   exports.minutes([pause]);
-  return exports.minutes(values) + values.length * pause;
+  return exports.minutes(values) + Math.max(0, values.length - 1) * pause;
 };
