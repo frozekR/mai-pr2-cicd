@@ -1,0 +1,47 @@
+name: CI
+on:
+  push:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Tests and docs
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Node.js 22
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Test planner
+        run: npm test
+      - name: Generate API documentation
+        run: |
+          npm run docs
+          cat API.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Save API.md
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: planner-api
+          path: API.md
+          if-no-files-found: error
+      - name: Package release
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: zip planner.zip plan.js plan.test.js package.json docs.js API.md README.md
+      - name: Save release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: planner-release
+          path: planner.zip
+          if-no-files-found: error
