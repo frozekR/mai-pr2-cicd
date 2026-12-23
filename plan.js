@@ -5,7 +5,7 @@ exports.minutes = values => {
   return values.reduce((a, b) => a + b, 0);
 };
 
-// @api withBreaks(values, pause) — сумма занятий и перерывов между ними.
+// @api withBreaks(values, pause) — сумма минут занятий и пауз только между соседними занятиями.
 exports.withBreaks = (values, pause) => {
   exports.minutes([pause]);
   return exports.minutes(values) + Math.max(0, values.length - 1) * pause;
