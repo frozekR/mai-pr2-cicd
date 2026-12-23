@@ -19,6 +19,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Node.js 22
+        id: node
         uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: 22
@@ -26,10 +27,13 @@ jobs:
       - name: Test planner
         run: npm test
       - name: Generate API documentation
+        id: docs
+        if: ${{ !cancelled() && steps.node.outcome == 'success' }}
         run: |
           npm run docs
           cat API.md >> "$GITHUB_STEP_SUMMARY"
       - name: Save API.md
+        if: ${{ !cancelled() && steps.docs.outcome == 'success' }}
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: planner-api

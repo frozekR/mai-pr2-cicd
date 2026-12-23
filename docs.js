@@ -1,6 +1,6 @@
 const fs = require('node:fs');
 const {version} = require('./package.json');
-const api = fs.readFileSync('plan.js','utf8').split('\n')
+const api = fs.readFileSync('plan.js','utf8').split(/\r?\n/)
   .filter(line => line.startsWith('// @api '))
   .map(line => '- ' + line.slice(8));
 if (api.length !== Object.keys(require('./plan')).length) {
